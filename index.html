@@ -1,90 +1,103 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Interés Compuesto e Inversión Gratis</title>
+    <title>Calculadora Financiera | Ahorro e Inversión</title>
+    <meta name="description" content="Calcula fácilmente el crecimiento de tus ahorros e inversiones con interés compuesto.">
+    
+    <meta name="monetag" content="ebd792891b5d9c37a37e5884b669272b">
+    <script src="https://quge5.com" data-zone="329971" async data-cfasync="false"></script>
+
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
-        .ad-banner { width: 100%; max-width: 500px; height: 60px; background: #1e293b; border: 1px dashed #475569; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 12px; margin-bottom: 15px; }
-        .card { background-color: #1e293b; padding: 25px; border-radius: 16px; width: 100%; max-width: 500px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-        h1 { font-size: 22px; text-align: center; color: #38bdf8; margin-top: 0; }
-        .group { margin-bottom: 15px; }
-        label { display: block; font-size: 14px; margin-bottom: 5px; color: #cbd5e1; }
-        input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background-color: #0f172a; color: white; font-size: 16px; }
-        button { width: 100%; padding: 14px; background-color: #10b981; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-        button:hover { background-color: #059669; }
-        .result { margin-top: 20px; padding: 15px; background-color: #0f172a; border-radius: 10px; border-left: 4px solid #10b981; display: none; }
-        .result p { margin: 8px 0; font-size: 15px; }
-        .total { font-size: 24px; font-weight: bold; color: #10b981; }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .contenedor { width: 100%; max-width: 480px; }
+        header { text-align: center; margin-bottom: 20px; }
+        h1 { font-size: 1.5rem; color: #38bdf8; margin-bottom: 5px; }
+        p.subtitulo { font-size: 0.9rem; color: #94a3b8; margin-top: 0; }
+
+        .tarjeta { background: #1e293b; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .grupo { margin-bottom: 15px; }
+        label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: #cbd5e1; }
+        input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; }
+        input:focus { outline: none; border-color: #38bdf8; }
+        
+        button { width: 100%; padding: 14px; background: #0284c7; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 5px; }
+        button:active { background: #0369a1; transform: scale(0.99); }
+
+        .resultado { margin-top: 20px; padding: 15px; background: #0f172a; border-radius: 8px; border-left: 4px solid #22c55e; display: none; }
+        .dato-grande { font-size: 1.6rem; font-weight: bold; color: #22c55e; margin: 5px 0; }
+        .detalle { font-size: 0.85rem; color: #94a3b8; }
+
+        footer { margin-top: 30px; text-align: center; font-size: 0.8rem; color: #64748b; }
+        footer a { color: #38bdf8; text-decoration: none; }
     </style>
-<meta name="monetag" content="ebd792891b5d9c379d66f07f4d609c52">
-<script src="https://quge5.com/88/tag.min.js" data-zone="329971" async data-cfasync="false"></script>
 </head>
 <body>
 
+<div class="contenedor">
+    <header>
+        <h1>💰 Calculadora de Interés Compuesto</h1>
+        <p class="subtitulo">Simula cuánto crecerá tu dinero mes a mes</p>
+    </header>
 
-    <div class="card">
-        <h1>Calculadora de Ahorro e Interés Compuesto</h1>
-        
-        <div class="group">
-            <label>Monto Inicial ($ o Bs):</label>
-            <input type="number" id="inicial" value="100" min="0">
+    <div class="tarjeta">
+        <div class="grupo">
+            <label for="inicial">Monto inicial (Bs / $)</label>
+            <input type="number" id="inicial" placeholder="Ej. 1000" value="1000">
+        </div>
+        <div class="grupo">
+            <label for="mensual">Aporte mensual (Bs / $)</label>
+            <input type="number" id="mensual" placeholder="Ej. 200" value="200">
+        </div>
+        <div class="grupo">
+            <label for="tasa">Tasa de interés anual (%)</label>
+            <input type="number" id="tasa" placeholder="Ej. 8" value="8" step="0.1">
+        </div>
+        <div class="grupo">
+            <label for="anos">Tiempo (en años)</label>
+            <input type="number" id="anos" placeholder="Ej. 5" value="5">
         </div>
 
-        <div class="group">
-            <label>Aporte Mensual:</label>
-            <input type="number" id="mensual" value="50" min="0">
-        </div>
+        <button onclick="calcular()">Calcular Ganancia</button>
 
-        <div class="group">
-            <label>Tasa de Interés Anual (%):</label>
-            <input type="number" id="tasa" value="8" step="0.1" min="0">
-        </div>
-
-        <div class="group">
-            <label>Tiempo (en Años):</label>
-            <input type="number" id="anos" value="10" min="1" max="50">
-        </div>
-
-        <button onclick="calcular()">Calcular Ganancias</button>
-
-        <div class="result" id="cajaResultado">
-            <p>Total de tu bolsillo: <strong id="invertido">$0</strong></p>
-            <p>Ganancia por intereses: <strong id="intereses" style="color:#38bdf8;">$0</strong></p>
-            <p>Monto Final Acumulado:</p>
-            <div class="total" id="totalFinal">$0</div>
+        <div class="resultado" id="caja-resultado">
+            <div class="detalle">Monto total acumulado:</div>
+            <div class="dato-grande" id="total-final">0.00</div>
+            <div class="detalle" id="desglose">Capital invertido: 0 | Intereses ganados: 0</div>
         </div>
     </div>
 
-    <script>
-        function calcular() {
-            let P = parseFloat(document.getElementById('inicial').value) || 0;
-            let PMT = parseFloat(document.getElementById('mensual').value) || 0;
-            let r = (parseFloat(document.getElementById('tasa').value) || 0) / 100;
-            let t = parseFloat(document.getElementById('anos').value) || 0;
+    <footer>
+        <p>© 2026 Herramientas Financieras • <a href="privacidad.html">Política de Privacidad</a></p>
+    </footer>
+</div>
 
-            let n = 12; // capitalización mensual
-            let totalMeses = t * n;
-            let tasaMensual = r / n;
+<script>
+    function calcular() {
+        const inicial = parseFloat(document.getElementById('inicial').value) || 0;
+        const mensual = parseFloat(document.getElementById('mensual').value) || 0;
+        const tasaAnual = parseFloat(document.getElementById('tasa').value) || 0;
+        const anos = parseFloat(document.getElementById('anos').value) || 0;
 
-            let montoFinal = P * Math.pow((1 + tasaMensual), totalMeses);
-            if (tasaMensual > 0) {
-                montoFinal += PMT * ((Math.pow((1 + tasaMensual), totalMeses) - 1) / tasaMensual);
-            } else {
-                montoFinal += PMT * totalMeses;
-            }
+        const meses = anos * 12;
+        const tasaMensual = (tasaAnual / 100) / 12;
 
-            let totalInvertido = P + (PMT * totalMeses);
-            let gananciaIntereses = montoFinal - totalInvertido;
-
-            document.getElementById('invertido').innerText = totalInvertido.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById('intereses').innerText = gananciaIntereses.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById('totalFinal').innerText = montoFinal.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById('cajaResultado').style.display = 'block';
+        let total = inicial;
+        for (let i = 0; i < meses; i++) {
+            total = (total + mensual) * (1 + tasaMensual);
         }
-    </script>
+
+        const invertido = inicial + (mensual * meses);
+        const ganancia = total - invertido;
+
+        document.getElementById('total-final').innerText = total.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('desglose').innerText = `Invertido: ${invertido.toLocaleString('es-BO')} | Ganancia neta: +${ganancia.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById('caja-resultado').style.display = 'block';
+    }
+</script>
 
 </body>
 </html>
