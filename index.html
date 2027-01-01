@@ -1,35 +1,44 @@
 
-<!DOCTYPE html>
+
+        <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora Financiera | Ahorro e Inversión</title>
-    <meta name="description" content="Calcula fácilmente el crecimiento de tus ahorros e inversiones con interés compuesto.">
+    <title>Calculadoras Financieras Gratis | Ahorro, Préstamos y Presupuesto</title>
+    <meta name="description" content="Calculadoras gratuitas de interés compuesto, cuotas de préstamos y presupuesto mensual.">
     
     <meta name="monetag" content="ebd792891b5d9c37a37e5884b669272b">
-    <script src="https://quge5.com/88/tag.min.js" data-zone="329971" async data-cfasync="false"></script>
+    <script src="https://quge5.com" data-zone="329971" async data-cfasync="false"></script>
 
     <style>
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
         body { background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
         .contenedor { width: 100%; max-width: 480px; }
-        header { text-align: center; margin-bottom: 20px; }
-        h1 { font-size: 1.5rem; color: #38bdf8; margin-bottom: 5px; }
+        header { text-align: center; margin-bottom: 18px; }
+        h1 { font-size: 1.45rem; color: #38bdf8; margin-bottom: 5px; }
         p.subtitulo { font-size: 0.9rem; color: #94a3b8; margin-top: 0; }
 
+        /* Pestañas de navegación */
+        .pestanas { display: flex; gap: 8px; margin-bottom: 16px; }
+        .tab-btn { flex: 1; padding: 10px 6px; background: #1e293b; color: #94a3b8; border: 1px solid #334155; border-radius: 8px; font-size: 0.85rem; font-weight: bold; cursor: pointer; text-align: center; }
+        .tab-btn.activa { background: #0284c7; color: #ffffff; border-color: #38bdf8; }
+
         .tarjeta { background: #1e293b; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-        .grupo { margin-bottom: 15px; }
+        .seccion-tool { display: none; }
+        .seccion-tool.activa { display: block; }
+
+        .grupo { margin-bottom: 14px; }
         label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: #cbd5e1; }
         input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; }
         input:focus { outline: none; border-color: #38bdf8; }
         
-        button { width: 100%; padding: 14px; background: #0284c7; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 5px; }
-        button:active { background: #0369a1; transform: scale(0.99); }
+        button.accion { width: 100%; padding: 14px; background: #0284c7; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 5px; }
+        button.accion:active { background: #0369a1; transform: scale(0.99); }
 
-        .resultado { margin-top: 20px; padding: 15px; background: #0f172a; border-radius: 8px; border-left: 4px solid #22c55e; display: none; }
-        .dato-grande { font-size: 1.6rem; font-weight: bold; color: #22c55e; margin: 5px 0; }
-        .detalle { font-size: 0.85rem; color: #94a3b8; }
+        .resultado { margin-top: 18px; padding: 15px; background: #0f172a; border-radius: 8px; border-left: 4px solid #22c55e; display: none; }
+        .dato-grande { font-size: 1.5rem; font-weight: bold; color: #22c55e; margin: 5px 0; }
+        .detalle { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
 
         footer { margin-top: 30px; text-align: center; font-size: 0.8rem; color: #64748b; }
         footer a { color: #38bdf8; text-decoration: none; }
@@ -39,34 +48,78 @@
 
 <div class="contenedor">
     <header>
-        <h1>💰 Calculadora de Interés Compuesto</h1>
-        <p class="subtitulo">Simula cuánto crecerá tu dinero mes a mes</p>
+        <h1>💼 Suite Financiera Gratuita</h1>
+        <p class="subtitulo">Elige una herramienta para calcular al instante</p>
     </header>
 
+    <!-- MENÚ DE PESTAÑAS -->
+    <div class="pestanas">
+        <div class="tab-btn activa" onclick="cambiarPestana('ahorro', this)">💰 Ahorro</div>
+        <div class="tab-btn" onclick="cambiarPestana('prestamo', this)">🏦 Préstamos</div>
+        <div class="tab-btn" onclick="cambiarPestana('presupuesto', this)">📊 Presupuesto</div>
+    </div>
+
     <div class="tarjeta">
-        <div class="grupo">
-            <label for="inicial">Monto inicial (Bs / $)</label>
-            <input type="number" id="inicial" placeholder="Ej. 1000" value="1000">
-        </div>
-        <div class="grupo">
-            <label for="mensual">Aporte mensual (Bs / $)</label>
-            <input type="number" id="mensual" placeholder="Ej. 200" value="200">
-        </div>
-        <div class="grupo">
-            <label for="tasa">Tasa de interés anual (%)</label>
-            <input type="number" id="tasa" placeholder="Ej. 8" value="8" step="0.1">
-        </div>
-        <div class="grupo">
-            <label for="anos">Tiempo (en años)</label>
-            <input type="number" id="anos" placeholder="Ej. 5" value="5">
+        <!-- HERRAMIENTA 1: INTERÉS COMPUESTO -->
+        <div id="tool-ahorro" class="seccion-tool activa">
+            <div class="grupo">
+                <label for="inicial">Monto inicial (Bs / $)</label>
+                <input type="number" id="inicial" value="1000">
+            </div>
+            <div class="grupo">
+                <label for="mensual">Aporte mensual (Bs / $)</label>
+                <input type="number" id="mensual" value="200">
+            </div>
+            <div class="grupo">
+                <label for="tasa">Tasa de interés anual (%)</label>
+                <input type="number" id="tasa" value="8" step="0.1">
+            </div>
+            <div class="grupo">
+                <label for="anos">Tiempo (en años)</label>
+                <input type="number" id="anos" value="5">
+            </div>
+            <button class="accion" onclick="calcularAhorro()">Calcular Ganancia</button>
+            <div class="resultado" id="res-ahorro">
+                <div class="detalle">Monto total acumulado:</div>
+                <div class="dato-grande" id="val-ahorro">0.00</div>
+                <div class="detalle" id="det-ahorro"></div>
+            </div>
         </div>
 
-        <button onclick="calcular()">Calcular Ganancia</button>
+        <!-- HERRAMIENTA 2: CUOTAS DE PRÉSTAMO -->
+        <div id="tool-prestamo" class="seccion-tool">
+            <div class="grupo">
+                <label for="monto-prestamo">Monto del préstamo (Bs / $)</label>
+                <input type="number" id="monto-prestamo" value="10000">
+            </div>
+            <div class="grupo">
+                <label for="tasa-prestamo">Interés anual (%)</label>
+                <input type="number" id="tasa-prestamo" value="12" step="0.1">
+            </div>
+            <div class="grupo">
+                <label for="meses-prestamo">Plazo (en meses)</label>
+                <input type="number" id="meses-prestamo" value="24">
+            </div>
+            <button class="accion" onclick="calcularPrestamo()">Calcular Cuota Mensual</button>
+            <div class="resultado" id="res-prestamo">
+                <div class="detalle">Cuota fija por mes:</div>
+                <div class="dato-grande" id="val-prestamo">0.00</div>
+                <div class="detalle" id="det-prestamo"></div>
+            </div>
+        </div>
 
-        <div class="resultado" id="caja-resultado">
-            <div class="detalle">Monto total acumulado:</div>
-            <div class="dato-grande" id="total-final">0.00</div>
-            <div class="detalle" id="desglose">Capital invertido: 0 | Intereses ganados: 0</div>
+        <!-- HERRAMIENTA 3: PRESUPUESTO 50/30/20 -->
+        <div id="tool-presupuesto" class="seccion-tool">
+            <div class="grupo">
+                <label for="ingreso-mensual">Tu ingreso mensual neto (Bs / $)</label>
+                <input type="number" id="ingreso-mensual" value="3500">
+            </div>
+            <button class="accion" onclick="calcularPresupuesto()">Distribuir mi Dinero</button>
+            <div class="resultado" id="res-presupuesto">
+                <div class="detalle">Plan recomendado (Regla 50/30/20):</div>
+                <div class="dato-grande" id="val-presupuesto">Ahorro: 0.00</div>
+                <div class="detalle" id="det-presupuesto"></div>
+            </div>
         </div>
     </div>
 
@@ -76,7 +129,18 @@
 </div>
 
 <script>
-    function calcular() {
+    function cambiarPestana(nombre, boton) {
+        document.querySelectorAll('.seccion-tool').forEach(el => el.classList.remove('activa'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('activa'));
+        document.getElementById('tool-' + nombre).classList.add('activa');
+        boton.classList.add('activa');
+    }
+
+    function formato(num) {
+        return num.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calcularAhorro() {
         const inicial = parseFloat(document.getElementById('inicial').value) || 0;
         const mensual = parseFloat(document.getElementById('mensual').value) || 0;
         const tasaAnual = parseFloat(document.getElementById('tasa').value) || 0;
@@ -84,22 +148,51 @@
 
         const meses = anos * 12;
         const tasaMensual = (tasaAnual / 100) / 12;
-
         let total = inicial;
         for (let i = 0; i < meses; i++) {
             total = (total + mensual) * (1 + tasaMensual);
         }
-
         const invertido = inicial + (mensual * meses);
         const ganancia = total - invertido;
 
-        document.getElementById('total-final').innerText = total.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('desglose').innerText = `Invertido: ${invertido.toLocaleString('es-BO')} | Ganancia neta: +${ganancia.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        document.getElementById('caja-resultado').style.display = 'block';
+        document.getElementById('val-ahorro').innerText = formato(total);
+        document.getElementById('det-ahorro').innerText = `Invertido: ${formato(invertido)} | Ganancia neta: +${formato(ganancia)}`;
+        document.getElementById('res-ahorro').style.display = 'block';
+    }
+
+    function calcularPrestamo() {
+        const monto = parseFloat(document.getElementById('monto-prestamo').value) || 0;
+        const tasaAnual = parseFloat(document.getElementById('tasa-prestamo').value) || 0;
+        const meses = parseFloat(document.getElementById('meses-prestamo').value) || 1;
+
+        const r = (tasaAnual / 100) / 12;
+        let cuota = 0;
+        if (r === 0) {
+            cuota = monto / meses;
+        } else {
+            cuota = (monto * r) / (1 - Math.pow(1 + r, -meses));
+        }
+        const totalPagar = cuota * meses;
+        const totalInteres = totalPagar - monto;
+
+        document.getElementById('val-prestamo').innerText = `${formato(cuota)} / mes`;
+        document.getElementById('det-prestamo').innerText = `Total a devolver: ${formato(totalPagar)} | Solo intereses: ${formato(totalInteres)}`;
+        document.getElementById('res-prestamo').style.display = 'block';
+    }
+
+    function calcularPresupuesto() {
+        const ingreso = parseFloat(document.getElementById('ingreso-mensual').value) || 0;
+        const necesidades = ingreso * 0.50;
+        const gustos = ingreso * 0.30;
+        const ahorro = ingreso * 0.20;
+
+        document.getElementById('val-presupuesto').innerText = `Ahorro (20%): ${formato(ahorro)}`;
+        document.getElementById('det-presupuesto').innerHTML = 
+            `🏠 Necesidades básicas (50%): <strong>${formato(necesidades)}</strong><br>` +
+            `🎉 Gustos y ocio (30%): <strong>${formato(gustos)}</strong>`;
+        document.getElementById('res-presupuesto').style.display = 'block';
     }
 </script>
 
 </body>
 </html>
-
-
